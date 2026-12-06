@@ -1,0 +1,72 @@
+{
+  "note": "与 tradehot-skill sources/rss_sources.json 结构一致（上游源会优先合并进来）。enabled=false 的源不会抓取。format=xml 走标准 RSS/Atom 解析；format=json 走 JSON API 解析（见 parser 字段）。部署时把 url 换成自己的源即可。",
+  "sources": [
+    {
+      "id": "us_federal_register_tariff",
+      "name": "U.S. Federal Register · Tariff Rules",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bterm%5D=tariff",
+      "source_tier": "official",
+      "enabled": true,
+      "market": "US",
+      "format": "json",
+      "parser": "federal_register"
+    },
+    {
+      "id": "us_federal_register_import",
+      "name": "U.S. Federal Register · Import Rules",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bterm%5D=import&conditions%5Btype%5D%5B%5D=RULE",
+      "source_tier": "official",
+      "enabled": true,
+      "market": "US",
+      "format": "json",
+      "parser": "federal_register"
+    },
+    {
+      "id": "uk_gov_trade",
+      "name": "GOV.UK · Trade & Tariff",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?keywords=trade+tariff",
+      "source_tier": "official",
+      "enabled": true,
+      "market": "UK",
+      "format": "xml"
+    },
+    {
+      "id": "uk_gov_export_control",
+      "name": "GOV.UK · Export Control",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?keywords=export+control",
+      "source_tier": "official",
+      "enabled": true,
+      "market": "UK",
+      "format": "xml"
+    },
+    {
+      "id": "ecb_press",
+      "name": "European Central Bank · Press",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "source_tier": "official",
+      "enabled": true,
+      "market": "EU",
+      "format": "xml"
+    },
+    {
+      "id": "cpsc_recalls",
+      "name": "CPSC Recalls",
+      "url": "https://www.cpsc.gov/Recalls/CPSC-Recalls-RSS-Feed",
+      "source_tier": "official",
+      "enabled": false,
+      "market": "US",
+      "format": "xml",
+      "note": "当前网络环境返回 403，如所在网络可访问可改回 enabled=true"
+    },
+    {
+      "id": "ec_packaging",
+      "name": "European Commission · Packaging",
+      "url": "https://environment.ec.europa.eu/node/2/rss_en",
+      "source_tier": "official",
+      "enabled": false,
+      "market": "EU",
+      "format": "xml",
+      "note": "上游地址已 404，如拿到新地址可改回 enabled=true"
+    }
+  ]
+}

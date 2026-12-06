@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="看山出海问答工作台：调研、在地印证、专业知识沉淀与团队管理。">
+  <title>看山 · 出海工作台</title>
+  <link rel="stylesheet" href="kanshan/workbench.css">
+  <link rel="stylesheet" href="kanshan/market.css">
+  <link rel="stylesheet" href="kanshan/risk-guard.css">
+</head>
+<body>
+  <div class="wb-app" id="workbench-app">
+    <aside class="wb-sidebar" id="sidebar" aria-label="主导航">
+      <div class="wb-brand">
+        <div class="wb-brand-mark" aria-hidden="true"><span>看山</span></div>
+        <div class="wb-brand-copy"><strong>看山</strong><span>出海工作台</span></div>
+        <span class="wb-env-tag">BETA</span>
+      </div>
+
+      <nav class="wb-nav">
+        <div class="wb-nav-section">工作空间</div>
+        <button class="wb-nav-item is-active" data-page="overview"><span data-icon="dashboard"></span><span>工作台</span></button>
+        <button class="wb-nav-item" data-page="projects"><span data-icon="folder"></span><span>创业项目</span><span class="wb-nav-count">12</span></button>
+        <button class="wb-nav-item" data-page="tasks"><span data-icon="shield"></span><span>印证任务</span><span class="wb-nav-dot" aria-label="有新回答"></span></button>
+        <button class="wb-nav-item" data-page="knowledge"><span data-icon="book"></span><span>知识卡片</span></button>
+        <button class="wb-nav-item" data-page="workflow"><span data-icon="workflow"></span><span>AI 工作流</span><span class="wb-ai-mini">AI</span></button>
+        <div class="wb-nav-section wb-nav-section-admin">管理与设置</div>
+        <button class="wb-nav-item" data-page="members"><span data-icon="users"></span><span>团队与权限</span></button>
+        <button class="wb-nav-item" data-page="settings"><span data-icon="settings"></span><span>数据与接口</span></button>
+      </nav>
+
+      <div class="wb-sidebar-bottom">
+        <div class="wb-sidebar-tip">
+          <div class="wb-sidebar-tip-icon" data-icon="sparkle"></div>
+          <strong>有专业的人讲<br>有当地的人证</strong>
+          <p>让每一个出海判断，都能找到来源与印证。</p>
+          <button class="wb-text-link" data-action="open-kanshan">问问看山 <span aria-hidden="true">→</span></button>
+        </div>
+        <button class="wb-user-card" data-action="open-profile">
+          <span class="wb-avatar wb-avatar-blue">M</span>
+          <span class="wb-user-copy"><strong>Mitter</strong><span>出海研究团队</span></span>
+          <span data-icon="more"></span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="wb-mobile-mask" id="mobile-mask" hidden></div>
+    <section class="wb-shell">
+      <header class="wb-topbar">
+        <div class="wb-topbar-left">
+          <button class="wb-icon-button wb-mobile-menu" id="mobile-menu" aria-label="打开导航"><span data-icon="menu"></span></button>
+          <div class="wb-breadcrumb"><span>看山出海</span><span class="wb-breadcrumb-sep">/</span><strong id="breadcrumb-current">工作台</strong></div><a class="wb-seller-link" href="index.html">返回卖家端</a>
+        </div>
+        <div class="wb-topbar-actions">
+          <button class="wb-search-trigger" data-action="global-search"><span data-icon="search"></span><span>搜索项目、知识或任务</span><kbd>Ctrl K</kbd></button>
+          <span class="wb-connection"><i></i><span>演示服务正常</span></span>
+          <button class="wb-icon-button wb-notification-button" id="notification-button" aria-label="通知" aria-expanded="false"><span data-icon="bell"></span><span class="wb-notification-badge" id="notification-badge">3</span></button>
+          <button class="wb-avatar wb-avatar-blue wb-top-avatar" data-action="open-profile" aria-label="个人资料">M</button>
+        </div>
+      </header>
+
+      <main class="wb-main" id="main-content" tabindex="-1">
+        <div class="wb-page-loading" aria-label="页面加载中">
+          <div class="wb-skeleton wb-skeleton-title"></div>
+          <div class="wb-skeleton-grid"><div class="wb-skeleton wb-skeleton-card"></div><div class="wb-skeleton wb-skeleton-card"></div><div class="wb-skeleton wb-skeleton-card"></div><div class="wb-skeleton wb-skeleton-card"></div></div>
+          <div class="wb-skeleton wb-skeleton-panel"></div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <div class="wb-drawer-mask" id="drawer-mask" hidden></div>
+  <aside class="wb-notification-drawer" id="notification-drawer" aria-label="通知中心" hidden>
+    <div class="wb-drawer-header">
+      <div><h2>通知中心</h2><span id="notification-subtitle">3 条未读消息</span></div>
+      <button class="wb-icon-button" data-action="close-notifications" aria-label="关闭通知"><span data-icon="close"></span></button>
+    </div>
+    <div class="wb-notification-tools">
+      <div class="wb-segmented" role="tablist" aria-label="通知筛选">
+        <button class="is-active" data-notification-filter="all">全部</button>
+        <button data-notification-filter="unread">未读</button>
+      </div>
+      <button class="wb-text-link" data-action="read-all">全部已读</button>
+    </div>
+    <div class="wb-notification-list" id="notification-list"></div>
+    <div class="wb-drawer-footer"><span data-icon="info"></span>真实服务接入后，可通过 WebSocket 推送回答与状态更新。</div>
+  </aside>
+
+  <div class="wb-modal-mask" id="modal-mask" hidden>
+    <section class="wb-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section>
+  </div>
+
+  <div class="wb-toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="kanshan/styles.js"></script>
+  <script src="kanshan/shell.js"></script>
+  <script src="kanshan/pet-state.js"></script>
+  <script src="kanshan/pet.js"></script>
+  <script src="kanshan/cards.js"></script>
+  <script src="kanshan/cards-trust.js"></script>
+  <script src="kanshan/features.js"></script>
+  <script src="kanshan/skills-extra.js"></script>
+  <script src="kanshan/skills.js"></script>
+  <script src="kanshan/demo.js"></script>
+  <script src="kanshan/workbench-data.js"></script>
+  <script src="kanshan/workbench-api.js"></script>
+  <script src="kanshan/market-translation.js"></script>
+  <script src="kanshan/market-reports.js"></script>
+  <script src="kanshan/market-workbench.js"></script>
+  <script src="kanshan/mentor-roadmap.js"></script>
+  <script src="kanshan/risk-guard.js"></script>
+  <script src="kanshan/workbench-features.js"></script>
+  <script src="kanshan/zhihu-oauth.js"></script>
+  <script src="kanshan/workbench.js"></script>
+</body>
+</html>

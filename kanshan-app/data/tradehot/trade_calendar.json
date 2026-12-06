@@ -1,0 +1,10 @@
+{
+  "note": "规划型日历，具体日期需以主办方与平台官方公告复核。",
+  "events": [
+    { "date": "2026-11-27", "type": "promo", "market": "US", "title": "Black Friday", "lead_days": 45, "note": "海外仓备货应在 10 月中前完成入仓" },
+    { "date": "2026-11-30", "type": "promo", "market": "US", "title": "Cyber Monday", "lead_days": 45, "note": "线上流量高峰，广告预算提前锁定" },
+    { "date": "2026-12-12", "type": "promo", "market": "SEA", "title": "Shopee 12.12", "lead_days": 30, "note": "跨境小包需预留清关时间" },
+    { "date": "2027-01-15", "type": "expo", "market": "DE", "title": "imm cologne 2027", "lead_days": 90, "note": "家居与宠物家居买家团" },
+    { "date": "2027-03-01", "type": "compliance", "market": "EU", "title": "PPWR 包装可回收性阶段要求", "lead_days": 120, "note": "包装声明与设计文件需更新" }
+  ]
+}

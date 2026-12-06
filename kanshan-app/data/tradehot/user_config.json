@@ -1,0 +1,9 @@
+{
+  "markets": ["US", "EU", "DE", "SEA"],
+  "platforms": ["Amazon", "TikTok Shop", "Shopee"],
+  "categories": ["宠物用品", "智能家居", "厨房电器", "家具"],
+  "hs_codes": ["9403", "3924"],
+  "window_days": 14,
+  "risk_alert": true,
+  "brief_time": "09:00"
+}

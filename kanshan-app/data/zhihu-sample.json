@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "note": "内置样本语料：用于未配置知乎开放平台凭据时跑通全链路。作者名与数据均为示例，不代表真实知乎用户或真实统计。",
+    "mode": "sample",
+    "updatedAt": "2026-11-26"
+  },
+  "answerers": [
+    {
+      "id": "au_lynn",
+      "name": "宠物用品运营 Lynn",
+      "identity": "exp",
+      "badge": "美国站 6 年",
+      "provider": false,
+      "tags": [
+        "宠物用品",
+        "美国",
+        "亚马逊"
+      ],
+      "answered": 128,
+      "adopted": 41
+    },
+    {
+      "id": "au_laok",
+      "name": "跨境数据分析师 老K",
+      "identity": "pro",
+      "badge": "电商数据分析",
+      "provider": false,
+      "tags": [
+        "数据",
+        "差评分析",
+        "选品"
+      ],
+      "answered": 96,
+      "adopted": 55
+    },
+    {
+      "id": "au_wang",
+      "name": "王经理",
+      "identity": "exp",
+      "badge": "海外仓 8 年",
+      "provider": true,
+      "tags": [
+        "物流",
+        "海外仓",
+        "美国"
+      ],
+      "answered": 74,
+      "adopted": 22
+    },
+    {
+      "id": "au_amy",
+      "name": "Amy",
+      "identity": "local",
+      "badge": "西雅图",
+      "provider": false,
+      "tags": [
+        "美国",
+        "养猫",
+        "家居"
+      ],
+      "answered": 33,
+      "adopted": 12
+    },
+    {
+      "id": "au_zhou",
+      "name": "周周",
+      "identity": "local",
+      "badge": "奥斯汀",
+      "provider": false,
+      "tags": [
+        "美国",
+        "宠物",
+        "生活"
+      ],
+      "answered": 27,
+      "adopted": 9
+    },
+    {
+      "id": "au_leo",
+      "name": "Leo",
+      "identity": "local",
+      "badge": "纽约",
+      "provider": false,
+      "tags": [
+        "美国",
+        "消费电子"
+      ],
+      "answered": 41,
+      "adopted": 15
+    },
+    {
+      "id": "au_lin",
+      "name": "林溪",
+      "identity": "exp",
+      "badge": "东南亚站 4 年",
+      "provider": false,
+      "tags": [
+        "东南亚",
+        "咖啡器具",
+        "Shopee"
+      ],
+      "answered": 65,
+      "adopted": 18
+    },
+    {
+      "id": "au_nina",
+      "name": "Nina",
+      "identity": "pro",
+      "badge": "欧盟合规顾问",
+      "provider": false,
+      "tags": [
+        "德国",
+        "合规",
+        "CE",
+        "包装法"
+      ],
+      "answered": 52,
+      "adopted": 37
+    },
+    {
+      "id": "au_pak",
+      "name": "阿凯",
+      "identity": "local",
+      "badge": "柏林",
+      "provider": false,
+      "tags": [
+        "德国",
+        "本地生活",
+        "物流"
+      ],
+      "answered": 19,
+      "adopted": 6
+    }
+  ],
+  "answers": [
+    {
+      "id": "zh_1001",
+      "title": "做宠物用品出海，美国站选品踩过哪些坑？",
+      "excerpt": "美国宠物饮水机的搜索量这两年一直在涨，但 25–45 美元这一档新品太挤，真正能站住的是把某个具体痛点做透的款。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000001",
+      "authorId": "au_lynn",
+      "topic": "需求与价格",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 1842,
+      "updated": "2026-11-20"
+    },
+    {
+      "id": "zh_1002",
+      "title": "美国宠物饮水机主流价位带观察",
+      "excerpt": "宠物店货架上基本都是 30 到 40 美元，网上搜出来前几页也是这个价，低于 20 美元的多数是塑料小品牌。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000002",
+      "authorId": "au_amy",
+      "topic": "需求与价格",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 216,
+      "updated": "2026-11-21",
+      "verdict": "agree"
+    },
+    {
+      "id": "zh_1003",
+      "title": "宠物饮水机差评都在骂什么？",
+      "excerpt": "抓了 3 个头部款的近 2000 条差评，和噪音相关的约占 27%，其次是难清洗和连网不稳。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000003",
+      "authorId": "au_laok",
+      "topic": "用户痛点",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 973,
+      "updated": "2026-11-18"
+    },
+    {
+      "id": "zh_1005",
+      "title": "滤芯订阅制在宠物用品里成立吗？",
+      "excerpt": "滤芯复购是这个品类主要的利润来源，但美国用户对订阅的接受度分化很明显。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000005",
+      "authorId": "au_lynn",
+      "topic": "商业模式",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 604,
+      "updated": "2026-11-22"
+    },
+    {
+      "id": "zh_1006",
+      "title": "滤芯你会订阅还是去超市买？",
+      "excerpt": "我在超市买散装滤芯，便宜一半，订阅纯粹是省事。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000006",
+      "authorId": "au_leo",
+      "topic": "商业模式",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 57,
+      "updated": "2026-11-22",
+      "verdict": "disagree"
+    },
+    {
+      "id": "zh_1007",
+      "title": "跨境小件商品，海外仓和直邮怎么选？",
+      "excerpt": "单价 30 美元以上、体积偏大的商品，海外仓的时效和退货体验明显更好，但首批压货要算清周转。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000007",
+      "authorId": "au_wang",
+      "topic": "物流",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 1120,
+      "updated": "2026-11-15"
+    },
+    {
+      "id": "zh_1008",
+      "title": "便携咖啡机在东南亚还有机会吗？",
+      "excerpt": "越南和泰国户外露营场景在起量，但 15 美元以下的价格带已经被本地品牌占住，建议从中端礼品场景切。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000008",
+      "authorId": "au_lin",
+      "topic": "机会",
+      "market": "东南亚",
+      "category": "厨房电器",
+      "votes": 431,
+      "updated": "2026-11-24"
+    },
+    {
+      "id": "zh_1009",
+      "title": "德国包装法（VerpackG）注册到底怎么走？",
+      "excerpt": "LUCID 注册 + 系统参与合同 + 数量申报，三步缺一不可；2026 年起平台对未注册店铺的下架执行更严。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000009",
+      "authorId": "au_nina",
+      "topic": "合规",
+      "market": "德国",
+      "category": "智能家居",
+      "votes": 2361,
+      "updated": "2026-11-23"
+    },
+    {
+      "id": "zh_1010",
+      "title": "在德国收快递是什么体验？",
+      "excerpt": "自提点很普遍，退货标签基本随包，消费者对 3 天以上时效容忍度比美国低。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000010",
+      "authorId": "au_pak",
+      "topic": "物流",
+      "market": "德国",
+      "category": "智能家居",
+      "votes": 142,
+      "updated": "2026-11-20"
+    },
+    {
+      "id": "zh_1011",
+      "title": "美国超市和电商的宠物用品价格带",
+      "excerpt": "网上搜出来前几页基本都在 30 美元上下，20 美元以下的评价普遍一般。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000011",
+      "authorId": "au_zhou",
+      "topic": "需求与价格",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 64,
+      "updated": "2026-11-21",
+      "verdict": "agree"
+    },
+    {
+      "id": "zh_1012",
+      "title": "宠物饮水机夜里真的有声音吗",
+      "excerpt": "我家那台晚上能听到水泵的嗡嗡声，卧室安静的时候比较明显。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000012",
+      "authorId": "au_amy",
+      "topic": "用户痛点",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 39,
+      "updated": "2026-11-20",
+      "verdict": "agree"
+    },
+    {
+      "id": "zh_1015",
+      "title": "你家猫的滤芯是怎么补的",
+      "excerpt": "我就是订阅的，省得忘了换，一年下来也没觉得贵多少。",
+      "url": "https://www.zhihu.com/question/000000000/answer/000000015",
+      "authorId": "au_amy",
+      "topic": "商业模式",
+      "market": "美国",
+      "category": "宠物用品",
+      "votes": 31,
+      "updated": "2026-11-22",
+      "verdict": "agree"
+    }
+  ]
+}

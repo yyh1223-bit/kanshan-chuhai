@@ -1,0 +1,39 @@
+{
+  "name": "kanshan-trade-policy",
+  "displayName": "看山 · 出海政策查询",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "runtime": "node >= 18（或以 HTTP 形式调用本项目服务）",
+  "endpoints": {
+    "skill": "POST /api/kanshan/skills/policy",
+    "raw": "GET /api/policy?market=US&category=宠物用品",
+    "digest": "GET /api/hot/digest?type=platform&platform=Amazon"
+  },
+  "data": [
+    "../../data/tradehot/items.json",
+    "../../data/tradehot/tariff_reference.json",
+    "../../data/tradehot/rss_sources.json",
+    "../../data/tradehot/user_config.json",
+    "../../data/tradehot/trade_calendar.json"
+  ],
+  "packagedData": [
+    "data/items.json",
+    "data/tariff_reference.json",
+    "data/rss_sources.json",
+    "data/user_config.json",
+    "data/trade_calendar.json"
+  ],
+  "cardTypes": ["policy", "feed", "sources", "notice"],
+  "upstream": {
+    "repo": "https://github.com/chnjames/tradehot-skill",
+    "vendorDir": "vendor/tradehot-skill",
+    "adapter": "server/vendor-adapter.js",
+    "note": "存在 vendor 目录时优先读取上游 sources/*.json，经归一化适配层转换后与内置数据合并；POST /api/tradehot/upstream 可调用上游 run_pipeline.py"
+  },
+  "guardrails": [
+    "每个政策条目必须带来源与原文链接",
+    "必须标注生效时间，未知则写「以最新公告为准」",
+    "关税/认证/召回/制裁/平台处罚类条目强制 danger 语气并附复核提示",
+    "不对合规性做裁定，只给条件与参考"
+  ]
+}

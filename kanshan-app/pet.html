@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23056DE8'/%3E%3Ctext x='16' y='21' font-size='12' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3E%E7%9C%8B%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刘看山小宠物 · 看山出海</title>
+<style>
+  :root {
+    --blue: #056DE8; --blue-weak: #EBF3FF; --ink: #121212; --ink2: #444A59; --ink3: #8590A6;
+    --line: #EBECF0; --bg: #F3F4F6; --green: #12A150; --orange: #E8870E; --red: #E5484D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 50% -10%, #EAF2FF 0%, var(--bg) 55%);
+    color: var(--ink); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  .top { max-width: 960px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; gap: 10px; }
+  .top .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .top b { font-size: 15px; }
+  .top nav { margin-left: auto; display: flex; gap: 14px; font-size: 13px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: start; }
+  .card { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 1px 2px rgba(18,18,18,.04), 0 12px 32px rgba(18,18,18,.05); }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .name { font-size: 20px; font-weight: 700; margin: 4px 0 0; }
+  .sub { font-size: 13px; color: var(--ink3); }
+  .badge { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--blue-weak); color: var(--blue); }
+  .fox { width: 260px; height: 260px; position: relative; }
+  .fox svg { width: 100%; height: 100%; overflow: visible; }
+  .fox .bob { animation: bob 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  .fox .tail { animation: wag 3.2s ease-in-out infinite; transform-origin: 168px 208px; }
+  .fox .eyes { animation: blink 5.2s infinite; transform-origin: 128px 124px; }
+  .fox.is-hop .bob { animation: hop .5s ease-out; }
+  @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+  @keyframes wag { 0%,100% { transform: rotate(-4deg) } 50% { transform: rotate(6deg) } }
+  @keyframes blink { 0%,94%,100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
+  @keyframes hop { 0% { transform: translateY(0) } 35% { transform: translateY(-16px) } 70% { transform: translateY(2px) } 100% { transform: translateY(0) } }
+  .say { min-height: 46px; background: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--ink2); text-align: center; margin-top: 6px; }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .bar { background: #F7F8FA; border-radius: 12px; padding: 10px 12px; }
+  .bar .k { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink3); margin-bottom: 6px; }
+  .bar .track { height: 7px; border-radius: 4px; background: #E9EBF0; overflow: hidden; }
+  .bar .track i { display: block; height: 100%; border-radius: 4px; transition: width .35s ease; }
+  .lv { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13px; color: var(--ink2); }
+  .lv .track { flex: 1; height: 8px; border-radius: 5px; background: #E9EBF0; overflow: hidden; }
+  .lv .track i { display: block; height: 100%; background: linear-gradient(90deg, #056DE8, #4F9BFF); transition: width .35s ease; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .actions button {
+    font: inherit; font-size: 14px; font-weight: 600; height: 46px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--ink); cursor: pointer; transition: .15s;
+  }
+  .actions button:hover { border-color: var(--blue); color: var(--blue); }
+  .actions button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .actions button.primary:hover { background: #0559C0; }
+  .actions button:disabled { opacity: .5; cursor: not-allowed; }
+  h2 { font-size: 15px; margin: 0 0 12px; }
+  .diary { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .diary li { font-size: 13px; color: var(--ink2); padding-left: 18px; position: relative; }
+  .diary li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #C9D1DD; }
+  .diary time { display: block; font-size: 11.5px; color: var(--ink3); }
+  .tips { margin-top: 18px; font-size: 12.5px; color: var(--ink3); line-height: 1.7; background: #F7F8FA; border-radius: 12px; padding: 12px 14px; }
+  .conn { font-size: 12px; color: var(--ink3); text-align: center; margin-top: 12px; }
+  .conn.on { color: var(--green); }
+  @media (max-width: 780px) { .wrap { grid-template-columns: 1fr; } .fox { width: 220px; height: 220px; } }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="mark">看山</span><b>刘看山小宠物</b>
+    <nav>
+      <a href="workbench.html">工作台</a>
+      <a href="index.html">卖家端</a>
+      <a href="/api/health" target="_blank" rel="noopener">接口</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <section class="card stage">
+      <span class="badge" id="badge">Lv.1 · 精神不错</span>
+      <div class="fox" id="fox">
+        <svg viewBox="0 0 260 260" role="img" aria-label="刘看山，一只戴蓝色围巾的北极狐">
+          <ellipse cx="130" cy="238" rx="62" ry="9" fill="#E6EAF2"/>
+          <g class="bob">
+            <!-- 尾巴 -->
+            <path class="tail" d="M170 196c26 4 44-12 46-30 2-16-10-26-22-21-10 4-12 16-6 22-12 2-22 12-24 26z" fill="#F4F7FF" stroke="#D6DEEB" stroke-width="2"/>
+            <!-- 身体 -->
+            <ellipse cx="130" cy="186" rx="46" ry="40" fill="#fff" stroke="#D6DEEB" stroke-width="2"/>
+            <!-- 围巾 -->
+            <path d="M96 156c14 8 54 8 68 0 4 12-2 22-12 24-16 3-30 3-44 0-10-2-16-12-12-24z" fill="#056DE8"/>
+            <path d="M152 178c10 2 14 12 10 24-3 9-8 14-14 12-6-2-6-10-2-20 3-7 3-14 6-16z" fill="#0559C0"/>
+            <!-- 耳朵 -->
+            <path d="M92 92l-6-34c-1-6 5-9 9-5l22 22z" fill="#F4F7FF" stroke="#D6DEEB" stroke-width="2"/>
+            <path d="M168 92l6-34c1-6-5-9-9-5l-22 22z" fill="#F4F7FF" stroke="#D6DEEB" stroke-width="2"/>
+            <path d="M96 86l-3-18 12 12z" fill="#FFD6E0"/>
+            <path d="M164 86l3-18-12 12z" fill="#FFD6E0"/>
+            <!-- 头 -->
+            <ellipse cx="130" cy="124" rx="50" ry="44" fill="#fff" stroke="#D6DEEB" stroke-width="2"/>
+            <ellipse cx="130" cy="142" rx="34" ry="24" fill="#F7FAFF"/>
+            <!-- 眼睛 -->
+            <g class="eyes">
+              <ellipse cx="112" cy="122" rx="5.4" ry="6.4" fill="#1B2230"/>
+              <ellipse cx="148" cy="122" rx="5.4" ry="6.4" fill="#1B2230"/>
+              <circle cx="114" cy="120" r="1.7" fill="#fff"/>
+              <circle cx="150" cy="120" r="1.7" fill="#fff"/>
+            </g>
+            <!-- 腮红 -->
+            <ellipse cx="98" cy="136" rx="8" ry="5" fill="#FFD6E0" opacity=".75"/>
+            <ellipse cx="162" cy="136" rx="8" ry="5" fill="#FFD6E0" opacity=".75"/>
+            <!-- 鼻子与嘴 -->
+            <path d="M126 138h8l-4 5z" fill="#3A4354"/>
+            <path d="M130 143v4M130 147c-2 3-6 3-8 1M130 147c2 3 6 3 8 1" fill="none" stroke="#3A4354" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- 爪 -->
+            <ellipse cx="110" cy="222" rx="12" ry="7" fill="#F4F7FF" stroke="#D6DEEB" stroke-width="2"/>
+            <ellipse cx="150" cy="222" rx="12" ry="7" fill="#F4F7FF" stroke="#D6DEEB" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="name">刘看山</div>
+      <div class="sub">北极狐 · 看山出海的在地情报员</div>
+      <div class="say" id="say">我在看今天的出海热点，你要不要一起？</div>
+
+      <div class="lv">
+        <b>Lv.<span id="level">1</span></b>
+        <div class="track"><i id="expBar" style="width:0%"></i></div>
+        <span id="exp">0 / 100</span>
+      </div>
+
+      <div class="bars">
+        <div class="bar">
+          <div class="k"><span>心情</span><span id="moodV">78</span></div>
+          <div class="track"><i id="moodBar" style="width:78%;background:#12A150"></i></div>
+        </div>
+        <div class="bar">
+          <div class="k"><span>体力</span><span id="energyV">82</span></div>
+          <div class="track"><i id="energyBar" style="width:82%;background:#056DE8"></i></div>
+        </div>
+        <div class="bar">
+          <div class="k"><span>饱腹</span><span id="hungerV">64</span></div>
+          <div class="track"><i id="hungerBar" style="width:64%;background:#E8870E"></i></div>
+        </div>
+        <div class="bar">
+          <div class="k"><span>陪伴次数</span><span id="patsV">0</span></div>
+          <div class="track"><i style="width:100%;background:#D9DEE8"></i></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" data-act="feed">喂点吃的</button>
+        <button data-act="pat">摸摸头</button>
+        <button data-act="walk">去巡情报</button>
+        <button data-act="rest">让它睡一会</button>
+      </div>
+      <div class="conn" id="conn">正在连接服务…</div>
+    </section>
+
+    <aside>
+      <section class="card">
+        <h2>最近日记</h2>
+        <ul class="diary" id="diary"><li>加载中…</li></ul>
+        <div class="tips" id="tips">在线每 30 分钟消耗一次饱腹；互动会加经验，升级后能读懂更多平台规则与关税条目。</div>
+      </section>
+    </aside>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = function (id) { return document.getElementById(id); };
+  const useServer = location.protocol === 'http:' || location.protocol === 'https:';
+  const fox = $('fox');
+
+  const LOCAL = {
+    state: {
+      name: '刘看山', level: 1, exp: 0, nextExp: 100, mood: 78, energy: 82, hunger: 64,
+      feeds: 0, pats: 0, walks: 0, diary: [{ at: Date.now(), text: '今天开始，我陪你把出海这条路走一遍。' }]
+    },
+    status: '精神不错',
+    tip: '让它去巡情报，能带回来今天的热点线索。'
+  };
+
+  const LINES = {
+    feed: ['谢谢！吃饱了才有力气看数据。', '这个口味不错，下次带回美国站的差评看看。'],
+    pat: ['唔……再摸一下。', '手感不错吧，我可是北极狐。'],
+    walk: ['我去情报集市转了一圈，带回来几条线索。', '港口那边有点堵，我把提醒记下来了。'],
+    rest: ['呼……睡醒了叫我。']
+  };
+
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function clamp(n) { return Math.max(0, Math.min(100, Math.round(n))); }
+
+  function render(payload) {
+    const s = payload.state || payload;
+    const status = payload.status || '精神不错';
+    $('badge').textContent = 'Lv.' + s.level + ' · ' + status;
+    $('level').textContent = s.level;
+    $('exp').textContent = s.exp + ' / ' + s.nextExp;
+    $('expBar').style.width = Math.min(100, Math.round(s.exp / s.nextExp * 100)) + '%';
+    $('moodV').textContent = s.mood;
+    $('moodBar').style.width = s.mood + '%';
+    $('energyV').textContent = s.energy;
+    $('energyBar').style.width = s.energy + '%';
+    $('hungerV').textContent = s.hunger;
+    $('hungerBar').style.width = s.hunger + '%';
+    $('patsV').textContent = (s.pats || 0) + ' 次';
+    if (payload.tip) $('tips').textContent = payload.tip;
+
+    const diary = $('diary');
+    diary.innerHTML = '';
+    (s.diary || []).slice(0, 6).forEach(function (d) {
+      const li = document.createElement('li');
+      const time = document.createElement('time');
+      time.textContent = new Date(d.at).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      li.textContent = d.text;
+      li.appendChild(time);
+      diary.appendChild(li);
+    });
+  }
+
+  function hop() {
+    fox.classList.add('is-hop');
+    setTimeout(function () { fox.classList.remove('is-hop'); }, 520);
+  }
+
+  function localInteract(action) {
+    const s = LOCAL.state;
+    if (action === 'feed') { s.hunger = clamp(s.hunger + 22); s.mood = clamp(s.mood + 6); s.feeds += 1; s.exp += 12; }
+    if (action === 'pat') { s.mood = clamp(s.mood + 12); s.pats += 1; s.exp += 4; }
+    if (action === 'walk') { s.energy = clamp(s.energy - 15); s.mood = clamp(s.mood + 8); s.walks += 1; s.exp += 10; }
+    if (action === 'rest') { s.energy = clamp(s.energy + 20); s.exp += 2; }
+    while (s.exp >= s.nextExp) { s.exp -= s.nextExp; s.level += 1; s.nextExp = Math.round(s.nextExp * 1.35); }
+    const line = pick(LINES[action] || ['嗯。']);
+    s.diary.unshift({ at: Date.now(), text: line });
+    LOCAL.tip = '文件模式：状态只在当前标签页内保存。运行 node server/index.js 后状态会写进服务端。';
+    return { state: s, status: '精神不错', tip: LOCAL.tip, line: line };
+  }
+
+  async function load() {
+    if (!useServer) {
+      $('conn').textContent = '文件模式：本地演示（运行 node server/index.js 接服务端状态）';
+      return render(LOCAL);
+    }
+    try {
+      const res = await fetch('/api/pet');
+      const payload = await res.json();
+      $('conn').textContent = '● 已连接服务端，状态会持久保存';
+      $('conn').className = 'conn on';
+      render(payload.data);
+    } catch (error) {
+      $('conn').textContent = '服务未响应，已切本地演示';
+      render(LOCAL);
+    }
+  }
+
+  async function act(action) {
+    hop();
+    if (!useServer) {
+      const result = localInteract(action);
+      render(result);
+      $('say').textContent = result.line;
+      return;
+    }
+    document.querySelectorAll('.actions button').forEach(function (b) { b.disabled = true; });
+    try {
+      const res = await fetch('/api/pet/interact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: action })
+      });
+      const payload = await res.json();
+      if (!res.ok) throw new Error((payload.error && payload.error.message) || '互动失败');
+      render({ state: payload.data.state, status: payload.data.state.hunger < 30 ? '饿了' : '精神不错' });
+      $('say').textContent = (payload.data.line || '') + (payload.data.extra ? '（' + payload.data.extra.text + '）' : '');
+    } catch (error) {
+      $('say').textContent = error.message;
+    } finally {
+      document.querySelectorAll('.actions button').forEach(function (b) { b.disabled = false; });
+    }
+  }
+
+  document.querySelectorAll('.actions button').forEach(function (button) {
+    button.addEventListener('click', function () { act(button.getAttribute('data-act')); });
+  });
+
+  load();
+  if (useServer && window.EventSource) {
+    const es = new EventSource('/api/events');
+    es.addEventListener('hot', function (event) {
+      try {
+        const d = JSON.parse(event.data);
+        if (d.items && d.items.length) {
+          $('say').textContent = '刚收到 ' + d.items.length + ' 条新线索：' + d.items[0].title;
+          hop();
+        }
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "kanshan-chuhai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "看山 · 出海问答：知乎看山出海模式的插件壳、出海工作台与零依赖后端服务",
+  "scripts": {
+    "start": "node --experimental-sqlite server/index.js",
+    "dev": "node --experimental-sqlite server/index.js",
+    "build": "npm --prefix daily-brief run build",
+    "lint": "npm --prefix daily-brief run lint",
+    "test": "node server/risk-brief.test.js && node server/page-title.test.js && node server/zhida.test.js && node server/oauth.test.js && node server/selftest.js",
+    "test:acceptance": "node server/acceptance.js",
+    "health": "node -e \"fetch('http://localhost:4173/api/health').then(r=>r.json()).then(d=>console.log(JSON.stringify(d.data,null,2)))\"",
+    "pack:skill": "node scripts/pack-skill.js",
+    "pack:dist": "node scripts/pack-dist.js",
+    "test:live": "node scripts/live-check.js",
+    "test:ui": "node scripts/ui-live-check.js",
+    "test:search": "node scripts/search-audit.js",
+    "mock:ds": "node scripts/ds-mock.js",
+    "mock:zhihu": "node scripts/zhihu-mock.js",
+    "browser-check": "node scripts/browser-check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "optionalDevDependencies": {
+    "playwright": "仅 scripts/browser-check.js 需要：npm i -D playwright && npx playwright install chromium"
+  },
+  "keywords": ["zhihu", "kanshan", "cross-border", "tradehot", "ai-orchestration"]
+}

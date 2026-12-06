@@ -1,0 +1,41 @@
+{
+  "note": "品类级参考，不替代官方税则。实际报关前必须以目的国海关税则与官方裁定复核。",
+  "items": [
+    {
+      "category": "宠物用品",
+      "hs_code": "3924.90",
+      "market": "US",
+      "mfn_rate": "3.4%",
+      "additional": "301 关税按清单加征，需按最新排除清单核对",
+      "certification": ["FDA（接触饮水部件材料）", "CPSC 儿童可触及部件要求"],
+      "official": "https://hts.usitc.gov/"
+    },
+    {
+      "category": "宠物用品",
+      "hs_code": "8509.80",
+      "market": "US",
+      "mfn_rate": "4.2%",
+      "additional": "含电机类家电，注意 UL/ETL 认证与电源适配器温升",
+      "certification": ["UL/ETL", "FCC Part 15（含无线模块时）"],
+      "official": "https://hts.usitc.gov/"
+    },
+    {
+      "category": "家具",
+      "hs_code": "9403.60",
+      "market": "US",
+      "mfn_rate": "0–3.9%",
+      "additional": "301 清单涉及部分木制家具，需按材质与用途确认",
+      "certification": ["CARB/CARB2 甲醛（板材）"],
+      "official": "https://hts.usitc.gov/"
+    },
+    {
+      "category": "智能家居",
+      "hs_code": "8531.10",
+      "market": "DE",
+      "mfn_rate": "0%",
+      "additional": "欧盟共同关税，注意 RED 无线指令与 WEEE 注册",
+      "certification": ["CE / RED", "WEEE 注册", "VerpackG 包装注册"],
+      "official": "https://taxation-customs.ec.europa.eu/"
+    }
+  ]
+}

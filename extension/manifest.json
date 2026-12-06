@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "出海机会日报",
+  "description": "在知乎网页上直接显示悬浮的刘看山，点击打开出海问答与工作台。",
+  "version": "0.3.7",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.zhihu.com/*",
+    "https://zhihu.com/*",
+    "https://kanshan.rgsga.xyz/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "在知乎网页显示小刘看山"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.zhihu.com/*",
+        "https://zhihu.com/*"
+      ],
+      "js": [
+        "kanshan/styles.js",
+        "kanshan/shell.js",
+        "kanshan/pet-state.js",
+        "kanshan/pet-styles.js",
+        "kanshan/pet.js",
+        "kanshan/cards.js",
+        "kanshan/cards-trust.js",
+        "kanshan/features.js",
+        "kanshan/skills-extra.js",
+        "kanshan/skills.js",
+        "kanshan/ask-pick.js",
+        "zhihu-transport.js",
+        "kanshan/transport.js",
+        "kanshan/enhance.js",
+        "zhihu-host.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/pet/*.gif"
+      ],
+      "matches": [
+        "https://www.zhihu.com/*",
+        "https://zhihu.com/*"
+      ]
+    }
+  ]
+}

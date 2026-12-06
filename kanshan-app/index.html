@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨境电商出海：中小卖家怎么找到第一批海外客户？</title>
+<style>
+  :root { --text: #121212; --sub: #646a77; --line: #e6e8ec; --blue: #056DE8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f4f6; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; line-height: 1.75; }
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+  .top b { font-size: 15px; }
+  .top span { font-size: 12px; color: var(--sub); background: #f3f4f6; padding: 2px 8px; border-radius: 10px; }
+  .wrap { max-width: 1080px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+  .card { background: #fff; border-radius: 10px; padding: 22px 24px; }
+  h1 { font-size: 22px; line-height: 1.45; margin: 0 0 12px; }
+  .meta { color: var(--sub); font-size: 13px; margin-bottom: 16px; }
+  p { margin: 0 0 14px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #f7f8fa; border-left: 3px solid #c9d1dd; border-radius: 0 8px 8px 0; font-size: 14px; color: #333; white-space: pre-wrap; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .tip { font-size: 13px; color: var(--blue); background: #ebf3ff; padding: 8px 12px; border-radius: 8px; margin: 8px 0 14px; }
+  .side h3 { font-size: 14px; margin: 0 0 10px; }
+  .side .row { display: flex; flex-direction: column; gap: 8px; }
+  .side button { font: inherit; font-size: 13px; text-align: left; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .side .btnlink { font-size: 13px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .side .btnlink:hover, .side button:hover { border-color: var(--blue); color: var(--blue); }
+  .log { margin-top: 12px; height: 220px; overflow-y: auto; background: #0f1115; color: #b9f6ca; border-radius: 8px; padding: 8px 10px; font: 11.5px/1.6 ui-monospace, Menlo, monospace; }
+  .log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .note { font-size: 12px; color: var(--sub); margin-top: 10px; line-height: 1.6; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="top"><div class="top-in"><b>宿主页面</b><span>演示用，正式使用时插件挂在知乎页面上</span></div></div>
+
+  <div class="wrap">
+    <article class="card">
+      <h1>跨境电商出海：中小卖家怎么找到第一批海外客户？</h1>
+      <div class="meta">示例文章 · 用来演示「页面感知」「划词」和「回答回流」</div>
+      <p>很多卖家第一次做出海，最头疼的不是产品，而是不知道目标市场到底什么样：要卖多少钱、用户在意什么、货怎么发。</p>
+      <div class="tip">试一试：右下角的看山会提示切到「出海问答」；也可以选中下面这句话，用划词工具条直接调研。</div>
+      <blockquote>宠物智能饮水机想进美国市场，现在还值得做吗？</blockquote>
+      <p>网上能找到很多经验帖，但很难判断谁说的是真的、是不是已经过时。做过的人讲的是规则，住在当地的人才知道货架上、家里实际是什么样。</p>
+      <p>如果每条结论都能看到是谁说的、凭什么说的、有没有当地人确认过，第一次出海的人就能少走很多弯路。</p>
+    </article>
+
+    <aside class="card side">
+      <h3>开发调试面板</h3>
+      <div class="row">
+        <button id="b-open">打开 / 收起看山</button>
+        <a id="b-workbench" class="btnlink" href="workbench.html#overview">打开卖家工作台</a>
+        <a id="b-answer" class="btnlink" href="answer.html" target="_blank" rel="noopener">打开回答者端（新标签页）</a>
+        <button id="b-deliver">模拟一条回答到达</button>
+        <button id="b-mode">切换模式（通用 ↔ 出海）</button>
+        <button id="b-clear">清空历史记录</button>
+      </div>
+      <div class="log" id="log" aria-label="事件日志"></div>
+      <div class="note">演示顺序：出海调研 → 点结论上的「问当地人」→ 发送邀请 → 在回答者端提交，回答会实时回到这里。没有回答者端时，几秒后会自动模拟两条回答。</div>
+    </aside>
+  </div>
+
+  <!-- 插件壳：按顺序引入即可，不需要构建工具 -->
+  <script src="kanshan/styles.js"></script>
+  <script src="kanshan/shell.js"></script>
+  <script src="kanshan/pet-state.js"></script>
+  <script src="kanshan/pet.js"></script>
+  <script src="kanshan/cards.js"></script>
+  <script src="kanshan/cards-trust.js"></script>
+  <script src="kanshan/features.js"></script>
+  <script src="kanshan/skills-extra.js"></script>
+  <script src="kanshan/skills.js"></script>
+  <script src="kanshan/demo.js"></script>  <!-- 演示用回答回流，接后端后删除 -->
+  <script>
+    Kanshan.mount({
+      // avatar: 'assets/kanshan.png',   // 放入看山形象图后取消注释
+      defaultPack: 'export',              // 默认展示出海功能，标题菜单可切换通用模式
+      verifyThreshold: 2,                 // 几位一致算「已印证」
+      demoAutoAnswer: 5000,               // 演示：发出邀请后每 5 秒模拟一条回答；设为 0 关闭
+      selectionActions: [
+        { label: '调研这个话题', skill: 'research' },
+        { label: '问当地人', skill: 'ask_local' },
+        { label: '问看山', skill: null }
+      ]
+      // transport: myBackendTransport,  // 接后端时传入，见 README
+    });
+
+    // 页面在聊出海时，看山主动提示切到出海模式
+    if (/出海|跨境|外贸/.test(document.title)) {
+      setTimeout(function () {
+        if (!Kanshan.getState().open) Kanshan.push({ tag: '出海问答', title: '这页在聊出海，试试出海问答？', summary: '有专业的人讲，有当地的人证。', pack: 'export' });
+      }, 2500);
+    }
+
+    // 调试面板
+    const log = document.getElementById('log');
+    Kanshan.on('*', function (data, evt) {
+      const line = document.createElement('div');
+      const brief = data && (data.skill || data.pack || data.id || data.value || data.title || '');
+      line.textContent = new Date().toLocaleTimeString() + '  ' + evt + (brief ? '  ' + (typeof brief === 'object' ? JSON.stringify(brief) : brief) : '');
+      log.prepend(line);
+    });
+    document.getElementById('b-workbench').href = Kanshan.V2.workbenchURL('overview');
+    document.getElementById('b-open').onclick = function () { Kanshan.toggle(); };
+    document.getElementById('b-deliver').onclick = function () { var b = this; if (!Kanshan.demoDeliver()) { b.textContent = '先在看山里发出一次「问人」邀请'; setTimeout(function () { b.textContent = '模拟一条回答到达'; }, 2000); } };
+    document.getElementById('b-mode').onclick = function () {
+      Kanshan.setPack(Kanshan.getState().pack === 'export' ? 'general' : 'export'); Kanshan.open();
+    };
+    document.getElementById('b-clear').onclick = function () { try { localStorage.removeItem('kanshan.sessions.v1'); localStorage.removeItem('kanshan.demo.invite'); } catch (e) {} location.reload(); };
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看山出海 · 驗收頁</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #f4f6f8; color: #17202a; font: 16px/1.65 "PingFang TC", "Noto Sans TC", sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { margin: 0 0 8px; }
+  a { color: #056de8; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  .card { background: #fff; border: 1px solid #e6e8ec; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+  .status { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { border-radius: 999px; padding: 2px 10px; background: #eef2f6; font-size: 13px; }
+  .warn { background: #fff4e5; }
+  .ok { background: #e7f7ee; }
+  ol { padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>看山出海 · 成員 A 驗收頁</h1>
+  <p>這頁給成員 B 對照畫面。服務只聽本機，請先在 <code>workbench/</code> 執行 <code>npm start</code>。</p>
+  <div class="card">
+    <div class="status" id="status">正在讀取 /api/health …</div>
+  </div>
+
+  <h2>1. 劉看山回答</h2>
+  <div class="card">
+    <p>打開 <a href="/">問答首頁</a>，在面板依序輸入：</p>
+    <ol>
+      <li>解釋為什麼海水是鹹的</li>
+      <li>把 3 和 7 加起來，只回答數字</li>
+      <li>再乘以 2，只回答數字</li>
+    </ol>
+    <p>有模型時，回覆會標「模型回答」，3+7 應是 10，追問應是 20。沒有 <code>AI_BASE_URL</code>、<code>AI_API_KEY</code>、<code>AI_MODEL</code> 時，應標「模型未啟用」，而不是固定的三個按鈕。</p>
+  </div>
+
+  <h2>2. 一份帶來源的調研進工作台</h2>
+  <div class="card">
+    <p>在問答裡做一次出海調研，或打開 <a href="/workbench.html?live=1#projects">即時工作台 · 項目</a>。新報告的編號同時出現在項目、印證任務和草稿。</p>
+    <p>知乎憑證寫在 <code>ZHIHU_ACCESS_SECRET</code>。沒有憑證時，報告會寫明未設定或檢索失敗，不會把樣本當成即時來源。樣本只在 <a href="/api/zhihu/search?demo=1&amp;q=%E5%AE%A0%E7%89%A9%E9%A5%AE%E6%B0%B4%E6%9C%BA">demo=1 檢索</a>。</p>
+  </div>
+
+  <h2>3. 回答回到原任務和原結論</h2>
+  <div class="card">
+    <p>在調研卡片按「發起印證」，再按「發送邀請」。畫面要分開顯示「連結已產生」和「尚未投遞到知乎」，不再出現「已邀請 18 位」。</p>
+    <p>打開產生的 <code>/answer.html?ask=報告裡的邀請編號</code>，用測試身份提交。回到 <a href="/workbench.html?live=1#tasks">印證任務</a> 和原本那張結論，兩邊都應看到這則回答。</p>
+  </div>
+
+  <h2>4. 草稿不串報告</h2>
+  <div class="card">
+    <p>先做調研 A，再做調研 B。只從 A 的「整理這份草稿」進入。草稿開頭會寫 A 的報告編號。不帶編號直接發布時，不會拿 B 充數。「發布到知乎」會複製草稿，這一輪請手動貼上。</p>
+  </div>
+
+  <h2>相關路由</h2>
+  <div class="card">
+    <ul>
+      <li><a href="/">/</a> 劉看山問答</li>
+      <li><a href="/workbench.html?live=1#overview">/workbench.html?live=1#overview</a> 即時總覽</li>
+      <li><a href="/workbench.html?live=1#projects">/workbench.html?live=1#projects</a> 報告項目</li>
+      <li><a href="/workbench.html?live=1#tasks">/workbench.html?live=1#tasks</a> 印證任務</li>
+      <li><a href="/workbench.html#overview">/workbench.html</a> 不加 live=1 的演示工作台</li>
+      <li><a href="/daily-brief/?embedded=1">/daily-brief/?embedded=1</a> 出海日報</li>
+      <li><a href="/api/health">/api/health</a> 模型與知乎狀態</li>
+    </ul>
+  </div>
+</main>
+<script>
+  const box = document.getElementById('status');
+  fetch('/api/health').then(function (res) { return res.json(); }).then(function (body) {
+    const data = body.data || {};
+    const ai = data.ai && data.ai.enabled ? '模型已啟用' : '模型未啟用';
+    const zhihu = data.zhihu && data.zhihu.mode ? data.zhihu.mode : '未知';
+    box.innerHTML = '<span class="pill ' + (data.ai && data.ai.enabled ? 'ok' : 'warn') + '">' + ai + '</span>'
+      + '<span class="pill ' + (zhihu === 'live' ? 'ok' : 'warn') + '">知乎 ' + zhihu + '</span>'
+      + '<span class="pill">報告 ' + ((data.store && data.store.reports) || 0) + '</span>';
+  }).catch(function () {
+    box.textContent = '讀不到 /api/health。請先在 workbench 目錄啟動 npm start。';
+  });
+</script>
+</body>
+</html>
